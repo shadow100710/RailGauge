@@ -1,0 +1,249 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { TelemetryService } from '../../core/services/telemetry.service';
+import { AlertService } from '../../core/services/alert.service';
+import { Subscription } from 'rxjs';
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.html',
+  styleUrls: ['./dashboard.css']
+})
+export class DashboardComponent implements OnInit, OnDestroy {
+
+  data: any = {};
+  alerts: any[] = [];
+  sub!: Subscription;
+
+  private lastAlertCheck = 0;
+
+  constructor(
+    private telemetryService: TelemetryService,
+    private alertService: AlertService
+  ) {}
+
+  ngOnInit() {
+
+    const section = localStorage.getItem('section');
+    const device = localStorage.getItem('device');
+
+    if (!section || !device) return;
+
+    this.sub = this.telemetryService
+      .getLiveData(section, device)
+      .subscribe(res => {
+
+        this.data = res;
+
+        const now = Date.now();
+
+        // THROTTLE ALERT CALL (10s interval)
+        if (now - this.lastAlertCheck > 10000) {
+
+          this.lastAlertCheck = now;
+
+          this.alertService.checkAlerts(res)
+            .subscribe(alertRes => {
+              this.alerts = alertRes.alerts;
+            });
+
+        }
+
+      });
+  }
+
+  ngOnDestroy() {
+    if (this.sub) this.sub.unsubscribe();
+  }
+}import { Component, OnInit, OnDestroy } from '@angular/core';
+import { TelemetryService } from '../../core/services/telemetry.service';
+import { AlertService } from '../../core/services/alert.service';
+import { Subscription } from 'rxjs';
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.html',
+  styleUrls: ['./dashboard.css']
+})
+export class DashboardComponent implements OnInit, OnDestroy {
+
+  data: any = {};
+  alerts: any[] = [];
+  sub!: Subscription;
+
+  private lastAlertCheck = 0;
+
+  constructor(
+    private telemetryService: TelemetryService,
+    private alertService: AlertService
+  ) {}
+
+  ngOnInit() {
+
+    const section = localStorage.getItem('section');
+    const device = localStorage.getItem('device');
+
+    if (!section || !device) return;
+
+    this.sub = this.telemetryService
+      .getLiveData(section, device)
+      .subscribe(res => {
+
+        this.data = res;
+
+        const now = Date.now();
+
+        // THROTTLE ALERT CALL (10s interval)
+        if (now - this.lastAlertCheck > 10000) {
+
+          this.lastAlertCheck = now;
+
+          this.alertService.checkAlerts(res)
+            .subscribe(alertRes => {
+              this.alerts = alertRes.alerts;
+            });
+
+        }
+
+      });
+  }
+
+  ngOnDestroy() {
+    if (this.sub) this.sub.unsubscribe();
+  }
+}import { Component, OnInit, OnDestroy } from '@angular/core';
+import { TelemetryService } from '../../core/services/telemetry.service';
+import { AlertService } from '../../core/services/alert.service';
+import { Subscription } from 'rxjs';
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.html',
+  styleUrls: ['./dashboard.css']
+})
+export class DashboardComponent implements OnInit, OnDestroy {
+
+  data: any = {};
+  alerts: any[] = [];
+  sub!: Subscription;
+
+  private lastAlertCheck = 0;
+
+  constructor(
+    private telemetryService: TelemetryService,
+    private alertService: AlertService
+  ) {}
+
+  ngOnInit() {
+
+    const section = localStorage.getItem('section');
+    const device = localStorage.getItem('device');
+
+    if (!section || !device) return;
+
+    this.sub = this.telemetryService
+      .getLiveData(section, device)
+      .subscribe(res => {
+
+        this.data = res;
+
+        const now = Date.now();
+
+        // THROTTLE ALERT CALL (10s interval)
+        if (now - this.lastAlertCheck > 10000) {
+
+          this.lastAlertCheck = now;
+
+          this.alertService.checkAlerts(res)
+            .subscribe(alertRes => {
+              this.alerts = alertRes.alerts;
+            });
+
+        }
+
+      });
+  }
+
+  ngOnDestroy() {
+    if (this.sub) this.sub.unsubscribe();
+  }
+}import { Component, OnInit, OnDestroy } from '@angular/core';
+import { TelemetryService } from '../../core/services/telemetry.service';
+import { AlertService } from '../../core/services/alert.service';
+import { Subscription } from 'rxjs';
+
+@Component({
+  selector: 'app-dashboard',
+  templateUrl: './dashboard.html',
+  styleUrls: ['./dashboard.css']
+})
+export class DashboardComponent implements OnInit, OnDestroy {
+
+  data: any = {};
+  alerts: any[] = [];
+  sub!: Subscription;
+
+  private lastAlertCheck = 0;
+
+  constructor(
+    private telemetryService: TelemetryService,
+    private alertService: AlertService
+  ) {}
+
+  ngOnInit() {
+
+    const section = localStorage.getItem('section');
+    const device = localStorage.getItem('device');
+
+    if (!section || !device) return;
+
+    this.sub = this.telemetryService
+      .getLiveData(section, device)
+      .subscribe(res => {
+
+        this.data = res;
+
+        const now = Date.now();
+
+        // THROTTLE ALERT CALL (10s interval)
+        if (now - this.lastAlertCheck > 10000) {
+
+          this.lastAlertCheck = now;
+
+          this.alertService.checkAlerts(res)
+            .subscribe(alertRes => {
+              this.alerts = alertRes.alerts;
+            });
+
+        }
+
+      });
+  }
+
+  ngOnDestroy() {
+    if (this.sub) this.sub.unsubscribe();
+  }
+}
+   ReflectionException 
+
+  Class "App\Http\Controllers\Api\AlertController" does not exist
+
+  at vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php:274
+    270▕             if ($this->isFrameworkController($route)) {
+    271▕                 return false;
+    272▕             }
+    273▕ 
+  ➜ 274▕             $path = (new ReflectionClass($route->getControllerClass()))
+    275▕                 ->getFileName();
+    276▕         } else {
+    277▕             return false;
+    278▕         }
+
+      [2m+3 vendor frames [22m
+
+  4   [internal]:0
+      Illuminate\Foundation\Console\RouteListCommand::{closure:Illuminate\Foundation\Console\RouteListCommand::getRoutes():117}()
+      [2m+17 vendor frames [22m
+
+  22  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+
