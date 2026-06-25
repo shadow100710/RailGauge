@@ -1,0 +1,89 @@
+<aside class="sidebar">
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect width="32" height="32" rx="8" fill="#2563eb"/>
+        <path d="M6 22h20M6 16h20M6 10h20" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="2" fill="#fff"/>
+        <circle cx="22" cy="16" r="2" fill="#fff"/>
+        <circle cx="10" cy="22" r="2" fill="#fff"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <span class="logo-name">RailGauge</span>
+      <span class="logo-sub">RTGMS Platform</span>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="sidebar-divider"></div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <p class="nav-section-label">Navigation</p>
+
+    <a *ngFor="let item of navItems"
+       [routerLink]="item.route"
+       routerLinkActive="active"
+       class="nav-item">
+      <!-- Dashboard -->
+      <svg *ngIf="item.icon === 'dashboard'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <!-- History -->
+      <svg *ngIf="item.icon === 'history'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <!-- Alerts -->
+      <svg *ngIf="item.icon === 'alerts'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+      <!-- Devices -->
+      <svg *ngIf="item.icon === 'devices'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3H8l-2 4h12l-2-4z"/>
+      </svg>
+      <!-- Profile -->
+      <svg *ngIf="item.icon === 'profile'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>{{ item.label }}</span>
+    </a>
+
+    <!-- Admin Section -->
+    <ng-container *ngIf="isAdmin">
+      <p class="nav-section-label" style="margin-top: 1.5rem;">Administration</p>
+      <a *ngFor="let item of adminItems"
+         [routerLink]="item.route"
+         routerLinkActive="active"
+         class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>{{ item.label }}</span>
+      </a>
+    </ng-container>
+  </nav>
+
+  <!-- Spacer -->
+  <div class="sidebar-spacer"></div>
+
+  <div class="sidebar-divider"></div>
+
+  <!-- User Card -->
+  <div class="sidebar-user">
+    <div class="user-avatar">{{ getUserInitials() }}</div>
+    <div class="user-info">
+      <span class="user-name">{{ currentUser?.name || 'User' }}</span>
+      <span class="user-role">{{ currentUser?.role | titlecase }}</span>
+    </div>
+  </div>
+
+  <!-- Logout -->
+  <button class="logout-btn" (click)="logout()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+    </svg>
+    Sign Out
+  </button>
+</aside>

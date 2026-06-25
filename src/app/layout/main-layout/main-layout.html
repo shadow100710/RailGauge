@@ -1,0 +1,24 @@
+<div class="app-shell">
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay"
+       [class.visible]="sidebarOpen"
+       (click)="onOverlayClick()">
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar-wrapper" [class.open]="sidebarOpen">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- Main Area -->
+  <div class="main-area">
+    <app-navbar
+      [sidebarOpen]="sidebarOpen"
+      (toggleSidebar)="toggleSidebar()">
+    </app-navbar>
+
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

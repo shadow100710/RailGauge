@@ -1,0 +1,89 @@
+<div
+  class="summary-grid"
+
+  *ngIf="telemetry$ | async as telemetry"
+>
+
+  <!-- Gauge -->
+
+  <div class="card">
+
+    <h3>Gauge</h3>
+
+    <h1>
+      {{ telemetry.gauge }} mm
+    </h1>
+
+    <p>
+      Updated:
+      {{ telemetry.updatedAt }}
+    </p>
+
+  </div>
+
+  <!-- Cross Level -->
+
+  <div class="card">
+
+    <h3>Cross Level</h3>
+
+    <h1>
+      {{ telemetry.crossLevel }} mm
+    </h1>
+
+    <p>
+      Live telemetry
+    </p>
+
+  </div>
+
+  <!-- Twist -->
+
+  <div class="card">
+
+    <h3>Twist</h3>
+
+    <h1>
+      {{ telemetry.twist }}
+    </h1>
+
+    <p>
+      Real-time monitoring
+    </p>
+
+  </div>
+
+  <!-- Distance -->
+
+  <div class="card">
+
+    <h3>Distance</h3>
+
+    <h1>
+      {{ telemetry.distance }} km
+    </h1>
+
+    <p>
+      Section:
+      {{ telemetry.section }}
+    </p>
+
+  </div>
+
+  <!-- Status -->
+
+  <div class="card status-card">
+
+    <h3>Track Status</h3>
+
+    <h1>
+      {{ telemetry.status }}
+    </h1>
+
+    <p>
+      GPS Active
+    </p>
+
+  </div>
+
+</div>

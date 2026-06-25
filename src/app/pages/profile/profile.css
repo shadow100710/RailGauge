@@ -1,0 +1,29 @@
+.profile-card{
+  max-width:700px;
+  background:#111827;
+  padding:30px;
+  border-radius:20px;
+  color:white;
+}
+
+.info-row{
+  display:flex;
+  justify-content:space-between;
+  margin:20px 0;
+  padding-bottom:15px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+label{
+  color:#94a3b8;
+}
+
+button{
+  margin-top:20px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:12px 20px;
+  border-radius:10px;
+  cursor:pointer;
+}

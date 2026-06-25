@@ -1,0 +1,123 @@
+<div class="page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">History</h1>
+      <p class="page-subtitle">Historical telemetry measurements and track geometry records</p>
+    </div>
+    <div class="page-actions">
+      <button class="btn-ghost" disabled title="Export CSV — coming soon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export CSV
+      </button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters-panel">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label class="filter-label">From Date</label>
+        <input type="date" class="filter-input" [(ngModel)]="dateFrom"/>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">To Date</label>
+        <input type="date" class="filter-input" [(ngModel)]="dateTo"/>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Section</label>
+        <select class="filter-input" [(ngModel)]="selectedSection">
+          <option value="">All Sections</option>
+          <option *ngFor="let s of sections" [value]="s">{{ s }}</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Device</label>
+        <select class="filter-input" [(ngModel)]="selectedDevice">
+          <option value="">All Devices</option>
+          <option *ngFor="let d of devices" [value]="d.id">{{ d.name }}</option>
+        </select>
+      </div>
+      <div class="filter-actions">
+        <button class="btn-primary" (click)="applyFilters()">Apply Filters</button>
+        <button class="btn-ghost" (click)="resetFilters()">Reset</button>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="search-input" placeholder="Search records…" [(ngModel)]="searchQuery"/>
+      </div>
+      <div class="result-count" *ngIf="!isLoading">{{ total }} records found</div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <span>Loading history…</span>
+  </div>
+
+  <!-- Error -->
+  <div class="error-state" *ngIf="error && !isLoading">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    {{ error }}
+  </div>
+
+  <!-- Table -->
+  <div class="table-panel" *ngIf="!isLoading && !error">
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Gauge (mm)</th>
+            <th>Cross Level (mm)</th>
+            <th>Twist</th>
+            <th>Distance (m)</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of filteredRecords">
+            <td class="td-timestamp">{{ record.created_at | date:'dd MMM yyyy HH:mm:ss' }}</td>
+            <td class="td-gauge">{{ record.gauge }}</td>
+            <td class="td-crosslevel">{{ record.cross_level }}</td>
+            <td class="td-twist">{{ record.twist ? '1:' + record.twist : '—' }}</td>
+            <td>{{ record.distance }}</td>
+            <td class="td-coord">{{ record.latitude ?? '—' }}</td>
+            <td class="td-coord">{{ record.longitude ?? '—' }}</td>
+          </tr>
+          <tr *ngIf="filteredRecords.length === 0">
+            <td colspan="7" class="empty-row">No records found for the selected filters.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="page-btn" [disabled]="currentPage === 1" (click)="prevPage()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Previous
+      </button>
+      <span class="page-info">Page {{ currentPage }} of {{ totalPages }}</span>
+      <button class="page-btn" [disabled]="currentPage === totalPages" (click)="nextPage()">
+        Next
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

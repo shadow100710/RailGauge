@@ -1,0 +1,45 @@
+<header class="navbar">
+  <div class="navbar-left">
+    <!-- Hamburger for mobile -->
+    <button class="hamburger" (click)="toggleSidebar.emit()">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+
+    <!-- Section & Device Info -->
+    <div class="context-info">
+      <div class="context-item" *ngIf="section">
+        <span class="context-label">Section</span>
+        <span class="context-value">{{ section }}</span>
+      </div>
+      <div class="context-separator" *ngIf="section && device">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </div>
+      <div class="context-item" *ngIf="device">
+        <span class="context-label">Device</span>
+        <span class="context-value">{{ device.name }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="navbar-right">
+    <!-- Time -->
+    <div class="navbar-time">
+      {{ currentTime | date:'HH:mm:ss' }}
+    </div>
+
+    <!-- Connection Status -->
+    <div class="connection-badge" [class.offline]="!isOnline">
+      <span class="conn-dot"></span>
+      <span>{{ isOnline ? 'ONLINE' : 'OFFLINE' }}</span>
+    </div>
+
+    <!-- User Avatar -->
+    <div class="nav-user-avatar">{{ getUserInitials() }}</div>
+  </div>
+</header>
